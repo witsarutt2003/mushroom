@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI ถามเรื่องเห็ด</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="ai-page">
+
+<header class="header">
+    <div class="logo">🍄 Mushroom Insight</div>
+    <nav class="navbar">
+        <a href="index.html">หน้าหลัก</a>
+        <a href="data.html">คลังข้อมูลเห็ด</a>
+        <a href="guide.html">คู่มือการเพาะ</a>
+        <a href="market.html">วิเคราะห์ตลาด</a>
+        <a href="ai.html" class="active">AI ถามเรื่องเห็ด</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+    </nav>
+</header>
+
+<div class="chat-container">
+
+    <div id="chat-box" class="chat-box">
+        <div class="message bot">👋 สวัสดี! ถามเรื่องเห็ดได้เลย เช่น "เห็ดนางฟ้าปลูกยังไง"</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="user-input" placeholder="พิมพ์คำถาม...">
+        <button onclick="sendMessage()">ส่ง</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Mushroom Insight 🍃</p>
+</footer>
+
+<script>
+
+// ===== ส่งข้อความ =====
+function sendMessage() {
+    let input = document.getElementById("user-input");
+    let chatBox = document.getElementById("chat-box");
+
+    let userText = input.value.trim();
+    if(userText === "") return;
+
+    // USER
+    let userMsg = document.createElement("div");
+    userMsg.className = "message user";
+    userMsg.innerText = userText;
+    chatBox.appendChild(userMsg);
+
+    input.value = "";
+
+    // BOT loading
+    let botMsg = document.createElement("div");
+    botMsg.className = "message bot";
+    botMsg.innerText = "กำลังคิด...";
+    chatBox.appendChild(botMsg);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // delay ให้เหมือน AI จริง
+    setTimeout(() => {
+        botMsg.innerText = getResponse(userText);
+    }, 700);
+}
+
+// ===== AI จำลอง =====
+function getResponse(text) {
+    text = text.toLowerCase();
+
+    if(text.includes("เห็ดนางฟ้า")) {
+        return "🍄 เห็ดนางฟ้า ปลูกง่าย โตเร็ว ใช้ก้อนเชื้อ รดน้ำวันละ 3-4 ครั้ง เก็บได้ใน 7-10 วัน";
+    }
+    else if(text.includes("เห็ดฟาง")) {
+        return "🍄 เห็ดฟาง เหมาะกับอากาศร้อน ใช้ฟางข้าว ใช้เวลา 10-15 วัน";
+    }
+    else if(text.includes("เห็ดหูหนู")) {
+        return "🍄 เห็ดหูหนู เนื้อกรุบ ต้องการความชื้นสูง นิยมในอาหารไทย";
+    }
+    else if(text.includes("ราคาเห็ด")) {
+        return "📊 ราคาเห็ด:\n- เห็ดนางฟ้า 60-100 บาท/กก.\n- เห็ดฟาง 80-150 บาท/กก.\n- เห็ดหูหนู 100-200 บาท/กก.";
+    }
+    else if(text.includes("วิธีปลูก") || text.includes("เพาะ")) {
+        return "🌱 ขั้นตอน:\n1. เตรียมโรงเรือน\n2. วางก้อนเชื้อ\n3. รดน้ำ\n4. เปิดดอก\n5. เก็บเกี่ยว";
+    }
+    else if(text.includes("กำไร") || text.includes("คุ้ม")) {
+        return "💰 เห็ดนางฟ้ากำไรดี ต้นทุนต่ำ คืนทุนเร็ว เหมาะมือใหม่";
+    }
+    else if(text.includes("อุณหภูมิ") || text.includes("ความชื้น")) {
+        return "🌡️ เห็ดชอบ 25-30°C ความชื้น 80-90%";
+    }
+    else if(text.includes("แนะนำ") || text.includes("ปลูกอะไรดี")) {
+        return "👍 แนะนำเห็ดนางฟ้า เพราะปลูกง่าย ตลาดต้องการสูง";
+    }
+    else {
+        return "🤖 ถามได้เลย เช่น วิธีปลูก ราคา กำไร หรือเลือกเห็ด 🍄";
+    }
+}
+
+// ===== Enter ส่ง =====
+document.getElementById("user-input")
+.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+
+</script>
+
+</body>
+</html>

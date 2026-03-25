@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วิเคราะห์ตลาดเห็ด</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="market-page">
+
+<header class="header">
+    <div class="logo">🍄 Mushroom Insight</div>
+    <nav class="navbar">
+        <a href="index.html">หน้าหลัก</a>
+        <a href="data.html">คลังข้อมูลเห็ด</a>
+        <a href="guide.html">คู่มือการเพาะ</a>
+        <a href="market.html" class="active">วิเคราะห์ตลาด</a>
+        <a href="ai.html">AI ถามเรื่องเห็ด</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h1>📊 วิเคราะห์ตลาดเห็ด</h1>
+    <p class="subtitle">แนวโน้มราคาและความต้องการในตลาด</p>
+
+    <!-- SUMMARY CARDS -->
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-content">
+                <h3>🍄 เห็ดนางฟ้า</h3>
+                <p>ราคาเฉลี่ย</p>
+                <h2>80 บาท/กก.</h2>
+                <p style="color:lightgreen;">▲ เพิ่มขึ้น</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>🍄 เห็ดฟาง</h3>
+                <p>ราคาเฉลี่ย</p>
+                <h2>120 บาท/กก.</h2>
+                <p style="color:red;">▼ ลดลง</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>🍄 เห็ดหูหนู</h3>
+                <p>ราคาเฉลี่ย</p>
+                <h2>150 บาท/กก.</h2>
+                <p style="color:lightgreen;">▲ เพิ่มขึ้น</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+    <h2 style="margin-top:40px;">📈 แนวโน้มราคา</h2>
+
+    <canvas id="priceChart"></canvas>
+
+</div>
+
+<footer>
+    <p>© 2026 Mushroom Insight 🍃</p>
+</footer>
+
+<script>
+const ctx = document.getElementById('priceChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.'],
+        datasets: [
+            {
+                label: 'เห็ดนางฟ้า',
+                data: [70, 75, 80, 85, 80],
+                borderColor: 'green',
+                tension: 0.3
+            },
+            {
+                label: 'เห็ดฟาง',
+                data: [100, 110, 120, 115, 120],
+                borderColor: 'orange',
+                tension: 0.3
+            },
+            {
+                label: 'เห็ดหูหนู',
+                data: [130, 140, 150, 145, 150],
+                borderColor: 'brown',
+                tension: 0.3
+            },
+            {
+                label: 'เห็ดเข็มทอง',
+                data: [90, 95, 100, 105, 100],
+                borderColor: 'gold',
+                tension: 0.3
+            },
+            {
+                label: 'เห็ดแชมปิญอง',
+                data: [120, 125, 130, 135, 130],
+                borderColor: 'purple',
+                tension: 0.3
+            },
+            {
+                label: 'เห็ดโคนญี่ปุ่น',
+                data: [150, 155, 160, 165, 160],
+                borderColor: 'red',
+                tension: 0.3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top'
+            }
+        }
+    }
+});
+</script>
+</body>
+</html>
